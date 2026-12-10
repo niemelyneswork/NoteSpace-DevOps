@@ -1,0 +1,1 @@
+(async()=>{try{const u=await getCurrentUser();document.querySelector('#profile-name').textContent=u.name;document.querySelector('#profile-email').textContent=u.email;document.querySelector('#profile-date').textContent=new Date(u.createdAt).toLocaleDateString()}catch(e){console.error(e)}})();

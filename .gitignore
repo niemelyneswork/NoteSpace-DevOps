@@ -1,0 +1,6 @@
+node_modules/
+.env
+data/notes.json
+coverage/
+.DS_Store
+data/users.json
