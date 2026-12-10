@@ -21,22 +21,15 @@ pipeline {
             }
         }
 
-        stage('Check Docker Compose') {
-            steps {
-                bat 'where docker-compose'
-                bat 'docker-compose version'
-            }
-        }
-
         stage('Build Docker Image') {
             steps {
-                bat 'docker compose build notes-app'
+                bat 'docker-compose build notes-app'
             }
         }
 
         stage('Deploy with Docker Compose') {
             steps {
-                bat 'docker compose up -d'
+                bat 'docker-compose up -d'
             }
         }
     }
