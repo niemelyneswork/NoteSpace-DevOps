@@ -21,6 +21,15 @@ pipeline {
             }
         }
 
+        stage('Check Docker Environment') {
+            steps {
+                bat 'whoami'
+                bat 'where docker'
+                bat 'docker --version'
+                bat 'docker compose version'
+            }
+        }
+
         stage('Build Docker Image') {
             steps {
                 bat 'docker compose build notes-app'
