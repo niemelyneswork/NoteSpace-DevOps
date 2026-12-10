@@ -21,12 +21,10 @@ pipeline {
             }
         }
 
-        stage('Check Docker Environment') {
+        stage('Check Docker Compose') {
             steps {
-                bat 'whoami'
-                bat 'where docker'
-                bat 'docker --version'
-                bat 'docker compose version'
+                bat 'where docker-compose'
+                bat 'docker-compose version'
             }
         }
 
