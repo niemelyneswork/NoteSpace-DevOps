@@ -1,10 +1,6 @@
+
 pipeline {
     agent any
-
-    environment {
-        IMAGE_NAME = 'notes-management-system'
-        IMAGE_TAG = 'latest'
-    }
 
     stages {
         stage('Checkout') {
@@ -13,36 +9,34 @@ pipeline {
             }
         }
 
-        stage('Install dependencies') {
+        stage('Install Dependencies') {
             steps {
-                sh 'npm ci'
+                bat 'npm.cmd ci'
             }
         }
 
-        stage('Run tests') {
+        stage('Run Tests') {
             steps {
-                sh 'npm test'
+                bat 'npm.cmd test'
             }
         }
 
-        stage('Build Docker image') {
+        stage('Build Docker Image') {
             steps {
-                sh 'docker build -t ${IMAGE_NAME}:${IMAGE_TAG} .'
+                bat 'docker compose build notes-app'
             }
         }
 
-        stage('Deploy to Minikube') {
+        stage('Deploy with Docker Compose') {
             steps {
-                sh 'minikube image load ${IMAGE_NAME}:${IMAGE_TAG}'
-                sh 'kubectl apply -f k8s/'
-                sh 'kubectl rollout status deployment/notes-app --timeout=120s'
+                bat 'docker compose up -d'
             }
         }
     }
 
     post {
         always {
-            echo 'Notes Management System pipeline finished.'
+            echo 'NoteSpace CI/CD pipeline finished.'
         }
     }
 }
